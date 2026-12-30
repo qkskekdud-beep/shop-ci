@@ -20,7 +20,7 @@ def test_order_without_login(client: TestClient, shop_db: sqlite3.Connection) ->
     """로그인하지 않으면 401 이고 재고도 그대로입니다."""
     response = client.post("/orders", json={"product_number": 1, "quantity": 1})
     assert response.status_code == 401
-    assert read_stock(shop_db) == 4   ##초기화
+    assert read_stock(shop_db) == 4  ##초기화
 
 
 # ---------- 예시 2: 로그인했지만 잘못된 주문 ----------
