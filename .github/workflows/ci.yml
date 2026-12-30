@@ -10,9 +10,9 @@ name: CI
 on:
   pull_request:
   push:
-    branches:[main]
+    branches: [main]
 
-permissions:  ##권한을 부여하는 것
+permissions:
   contents: read  # 저장소의 코드를 읽기만 합니다
 
 jobs:
@@ -34,8 +34,8 @@ jobs:
       # TODO 4: 세 검사를 step 셋으로 적습니다. 이름은 ruff, mypy, pytest 입니다. 명령은 docs/1_service_test.md 05절 표의 CI 칸에 있습니다
       # 형식: 위의 "의존성 설치" 처럼 - name: 줄과 run: 줄을 적고, 들여쓰기도 똑같이 맞춥니다
       # ruff 의 두 명령은 && 로 이어 한 줄에 적습니다. 앞의 명령이 통과하면 뒤의 명령을 실행합니다
-      # 앞의 step 이 실패하면 뒤의 step 은 실행하지 않습니다.
-       - name: ruff
+      # 앞의 step 이 실패하면 뒤의 step 은 실행하지 않습니다
+      - name: ruff
         run: uv run ruff check && uv run ruff format --check # 린트와 포맷. --check 고치지 않고 확인만 
       
       - name: mypy
@@ -44,4 +44,7 @@ jobs:
       - name: pytest
         run: uv run pytest
 
-    
+
+# git add .
+# git commit -m "ci workflow 수정"
+# git push
